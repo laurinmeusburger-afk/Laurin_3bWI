@@ -25,18 +25,14 @@ const autoWithMotorAndWheels = {
 
 for (const rad of autoWithMotorAndWheels.raeder) {
     rad.printRadData();
-}   
+}
 
 for (const key in autoWithMotorAndWheels) {
-    if (autoWithMotorAndWheels.hasOwnProperty(key)) {
-        const value = autoWithMotorAndWheels[key];
-        if (value instanceof Auto) {
-            value.printData();
-        } else if (value instanceof Motor) {
-            value.printMotorData();
-        }
-    }   
+    const value = autoWithMotorAndWheels[key as keyof typeof autoWithMotorAndWheels];
 
-
-
+    if (value instanceof Auto) {
+        value.printData();
+    } else if (value instanceof Motor) {
+        value.printMotorData();
+    }
 }
