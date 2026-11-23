@@ -1,38 +1,42 @@
-import { Auto } from "./Auto.ts";
+import { Auto, autos } from "./Auto.ts";
 import { Motor } from "./Motor.ts";
 import { Rad } from "./Rad.ts";
-
+ 
 const motor = new Motor(150, 2000, 7);
-
+ 
 const raeder: Rad[] = [
     new Rad(18, 1, 6),
     new Rad(18, 2, 6),
     new Rad(18, 3, 6),
     new Rad(18, 4, 6)
 ];
+ 
+ const auto = new Auto("BMW", 2020, 10000, motor, raeder);
+ autos.push(auto);
 
-const auto = new Auto(
-    "Audi",
-    2020,
-    50000
-);
-
-const autoWithMotorAndWheels = {
-    auto: auto,
-    motor: motor,
-    raeder: raeder
-};
-
-for (const rad of autoWithMotorAndWheels.raeder) {
-    rad.printRadData();
-}
-
-for (const key in autoWithMotorAndWheels) {
-    const value = autoWithMotorAndWheels[key as keyof typeof autoWithMotorAndWheels];
-
-    if (value instanceof Auto) {
-        value.printData();
-    } else if (value instanceof Motor) {
-        value.printMotorData();
+for (const a of autos) {
+    console.log("\n");
+    a.printData();
+    a.motor.printMotorData();
+ 
+    for (const rad of a.raeder) {
+        rad.printRadData();
     }
 }
+ 
+console.log("\nAutos mit mindestens 200 PS:");
+autos
+    .filter(a => a.motor.leistung >= 200)
+    .forEach(a => a.printData());
+ 
+
+console.log("\nDiese Räder sollten ausgetauscht werden:");
+for (const a of autos) {
+    for (const rad of a.raeder) {
+        if (rad.profilstand <= 3) {
+            console.log(`Auto: ${a.marke}`);
+            rad.printRadData();
+        }
+    }
+}
+ 
