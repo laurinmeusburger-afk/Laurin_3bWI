@@ -46,8 +46,6 @@ export class Auto {
         this.raeder = value;
     }
 
-
-
     printData(): void {
         console.log(
             `Marke: ${this.marke}, Baujahr: ${this.baujahr}, Kilometerstand: ${this.kmstand}`
